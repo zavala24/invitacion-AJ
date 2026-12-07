@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Clase para números y títulos de gala */
+.font-numero-elegante {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Variables globales con valores por defecto (Azul Noche / Azul Marino) */
+:root {
+  --color-bg: #eef2f6;
+  --color-primary: #0a192f;
+  --color-accent: #1e3a8a;
+  --color-gold: #d4af37;
+  --color-text: #2d3748;
+}
+
+/* Fondo temático adaptable a las variables del tema */
+.bg-xv-pattern {
+  background-color: var(--color-bg);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.15) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(10, 25, 47, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(30, 58, 138, 0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 100%, rgba(212, 175, 55, 0.12) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Efecto de borde sutil adaptable */
+.gold-border-glow {
+  box-shadow: 0 10px 30px -10px rgba(10, 25, 47, 0.15), 0 0 0 1px rgba(212, 175, 55, 0.3);
+}
+
+/* Texto con degradado metálico dinámico */
+.gold-text-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@font-face {
+  font-family: 'Callem';
+  src: url('/fonts/Callem.ttf') format('truetype'); /* Ajusta la ruta a donde tengas guardada la fuente */
+  font-weight: normal;
+  font-style: normal;
+}

@@ -1,0 +1,106 @@
+// src/types/invitacion.ts
+
+export interface TemaConfig {
+  bg: string;
+  primary: string;
+  primaryHover: string;
+  accent: string;
+  text: string;
+  mainTemplateUrl: string;
+  fondoUrl?: string;
+  footerTemplateUrl?: string;
+  colorTextoPrincipal: string;
+  colorFrase: string;
+  fuenteElegante: string;
+  tamanoNombre: string;
+  tamanoTitulo: string;
+}
+
+export interface EventoInfo {
+  lugar: string;
+  direccion: string;
+  hora: string;
+  googleMapsUrl?: string;
+}
+
+export interface SobreConfig {
+  mensajeSuperior?: string;
+  titulo?: string;
+  nombre?: string;
+  inicialSello?: string;
+  textoBoton?: string;
+}
+
+export interface PadresYPadrinosConfig {
+  frasePadres?: string;
+  mama?: string;
+  papa?: string;
+  padrinos?: {
+    titulo?: string;
+    nombres: string[];
+  }[];
+}
+
+export interface CompartirFotosConfig {
+  titulo?: string;
+  descripcion?: string;
+  driveUrl: string;
+  qrUrl?: string;
+}
+
+export interface ModulosConfig {
+  cuentaRegresiva: boolean;
+  galeria: boolean;
+  musica?: boolean;
+  video?: boolean;
+  mesaRegalos: boolean;
+  rsvp: boolean;
+  itinerario?: boolean;
+  compartirFotos?: boolean;
+  descargarListaCsv?: boolean;
+  accesoOrganizador?: boolean;
+}
+
+export interface ContactoDesarrolladorConfig {
+  telefono: string;
+  instagramUrl: string;
+  instagramUser?: string;
+  mensajeWhatsApp?: string;
+}
+
+export interface InvitacionConfig {
+  slug: string;
+  adminPassword?: string;
+  paquete: string;
+  tema: TemaConfig;
+  general: {
+    nombre: string;
+    evento: string;
+    frase: string;
+    fechaIso: string;
+    fechaTexto: string;
+    fechaLimite?: string;
+  };
+  media: {
+    fotoHero: string;
+    tiaraUrl: string;
+    galeria: string[];
+    cancionUrl: string;
+    videoUrl: string;
+  };
+  ceremonia?: EventoInfo;
+  recepcion: EventoInfo;
+  dressCode: {
+    tipo: string;
+    nota: string;
+  };
+  regalos: {
+    tiendas: { nombre: string; url: string }[];
+    banco: { banco: string; clabe: string; titular: string };
+  };
+  modulos: ModulosConfig; // 👈 Usamos la interfaz ModulosConfig definida arriba
+  sobre?: SobreConfig;
+  padres?: PadresYPadrinosConfig;
+  compartirFotos?: CompartirFotosConfig;
+  contactoDesarrollador?: ContactoDesarrolladorConfig;
+}
