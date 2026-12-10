@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import type { InvitacionConfig } from '../types/invitacion';
 import { useRSVP } from '../hooks/useRSVP';
 
@@ -75,11 +76,20 @@ export const RSVPForm: React.FC<RSVPProps> = ({
     resetBusqueda,
   } = useRSVP('lia-xv', general?.fechaLimite);
 
+  useEffect(() => {
+    if (!isModal || !abierto) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isModal, abierto]);
+
   if (isModal && !abierto) return null;
 
   const contenidoFormulario = (
     <div
-      className="relative w-full max-w-[360px] mx-auto rounded-3xl p-2.5 shadow-2xl select-none text-left"
+      className="relative w-full max-w-[360px] mx-auto rounded-3xl p-2.5 shadow-2xl select-none text-left max-h-[88dvh] overflow-y-auto"
       style={{
         backgroundColor: '#f6f3ea',
         fontFamily: fuenteElegante,
@@ -89,28 +99,34 @@ export const RSVPForm: React.FC<RSVPProps> = ({
     >
       {/* BORDE DORADO INTERIOR DE LA TARJETA */}
       <div
-        className="relative rounded-2xl border px-5 pt-12 pb-6 space-y-4"
+        className="relative rounded-2xl border px-5 pt-6 pb-6 space-y-4"
         style={{ borderColor: `${doradoHex}aa` }}
       >
         {/* CÍRCULO SUPERIOR CON ÍCONO */}
-        <div
-          className="absolute -top-9 left-1/2 -translate-x-1/2 w-18 h-18 rounded-full flex items-center justify-center shadow-md"
-          style={{ backgroundColor: '#f6f3ea' }}
-        >
-          <CelebracionBadgeIcono color={doradoHex} />
+        <div className="flex justify-center -mt-1">
+          <div
+            className="w-16 h-16 rounded-full flex items-center justify-center shadow-sm border"
+            style={{
+              backgroundColor: '#f6f3ea',
+              borderColor: `${doradoHex}66`,
+            }}
+          >
+            <CelebracionBadgeIcono color={doradoHex} />
+          </div>
         </div>
 
-{/* BOTÓN CERRAR (X) INTEGRADO DENTRO DE LA TARJETA */}
-{isModal && onClose && (
-  <button
-    type="button"
-    onClick={onClose}
-    aria-label="Cerrar confirmación"
-    className="absolute top-3 right-3 w-7 h-7 rounded-full flex items-center justify-center text-sm transition-colors hover:bg-[#b59867]/15 cursor-pointer"
-  >
-    ✕
-  </button>
-)}
+        {/* BOTÓN CERRAR (X) INTEGRADO DENTRO DE LA TARJETA */}
+        {isModal && onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar confirmación"
+            className="absolute top-3 right-3 z-30 w-7 h-7 rounded-full flex items-center justify-center text-sm transition-colors hover:bg-[#b59867]/15 cursor-pointer"
+            style={{ color: doradoHex }}
+          >
+            ✕
+          </button>
+        )}
 
         {/* TÍTULO EN CURSIVA */}
         <h3
@@ -471,17 +487,20 @@ export const RSVPForm: React.FC<RSVPProps> = ({
   );
 
   if (isModal) {
-    return (
+    if (typeof document === 'undefined') return null;
+
+    return createPortal(
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-xs overflow-y-auto"
+        className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs overflow-y-auto"
         role="dialog"
         aria-modal="true"
         onClick={onClose}
       >
-        <div className="my-auto w-full flex justify-center py-4">
+        <div className="my-auto w-full flex justify-center">
           {contenidoFormulario}
         </div>
-      </div>
+      </div>,
+      document.body
     );
   }
 

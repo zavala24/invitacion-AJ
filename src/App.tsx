@@ -1,18 +1,12 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import clienteMock from './data/config';
 import { useScrollBackground } from './hooks/useScrollBackground';
 import { FloralDivider } from './components/FloralDivider';
 import { CanvaHero } from './components/CanvaHero';
 import { Countdown } from './components/Countdown';
-import { CeremonySection } from './components/CeremonySection';
-import { CivilCeremony } from './components/CivilCeremony';
-import { CelebrationSection } from './components/CelebrationSection';
-import { EventDetails } from './components/EventDetails';
 import { DressCode } from './components/DressCode';
 import { GiftRegistry } from './components/GiftRegistry';
-import { RSVPForm } from './components/RSVPForm';
 import { MusicPlayer } from './components/MusicPlayer';
-import { Itinerary } from './components/Itinerary';
 import { GallerySlider } from './components/GallerySlider';
 import { SharePhotos } from './components/SharePhotos';
 import { EnvelopeModal } from './components/EnvelopeModal';
@@ -22,21 +16,50 @@ import { DeveloperContact } from './components/DeveloperContact';
 import { EventStack } from './components/EventStack';
 import { RsvpSection } from './components/RsvpSection';
 
-const PaperDivider = () => (
-  <div className="flex items-center justify-center gap-3 w-2/3 mx-auto">
-    <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[var(--color-primary)]/30 to-[var(--color-primary)]/50"></span>
-    <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[var(--color-primary)]/30 to-[var(--color-primary)]/50"></span>
-  </div>
-);
-
 function App() {
   const config = clienteMock;
   const { tema } = config;
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const confirmacionRef = useRef<HTMLElement | null>(null);
   const [vista, setVista] = useState<'invitacion' | 'admin'>('invitacion');
   const [mostrarSobre, setMostrarSobre] = useState(false);
+  const [pasoConfirmacion, setPasoConfirmacion] = useState(false);
   const mostrarFondoFijo = useScrollBackground(150);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const actualizarEstado = () => {
+      rafId = 0;
+      const el = confirmacionRef.current;
+      if (!el) return;
+
+      const rect = el.getBoundingClientRect();
+      const limite = window.innerHeight;
+
+      setPasoConfirmacion((prev) => {
+        if (!prev && rect.bottom <= limite + 60) return true;
+        if (prev && rect.bottom > limite + 140) return false;
+        return prev;
+      });
+    };
+
+    const onScrollOrResize = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(actualizarEstado);
+      }
+    };
+
+    actualizarEstado();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
+  }, [vista]);
 
   const handleOpenEnvelope = () => {
     if (audioRef.current) {
@@ -61,6 +84,7 @@ function App() {
   };
 
   const fondoFijo = tema.fondoTemplateUrl || tema.fondoUrl;
+  const visibleFondo = Boolean(fondoFijo && mostrarFondoFijo && !pasoConfirmacion);
 
   return (
     <>
@@ -81,7 +105,7 @@ function App() {
         className="min-h-screen py-6 px-3 sm:px-6 font-body transition-colors duration-300"
         style={
           {
-            backgroundColor: tema.bg,
+            backgroundColor: tema.bg || '#f6f3ea',
             '--color-primary': tema.primary,
             '--color-primary-hover': tema.primaryHover,
             '--color-accent': tema.accent,
@@ -94,8 +118,8 @@ function App() {
             {fondoFijo && (
               <div
                 aria-hidden="true"
-                className={`fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-md pointer-events-none z-0 overflow-hidden transition-opacity duration-300 ${
-                  mostrarFondoFijo ? 'opacity-100' : 'opacity-0'
+                className={`fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-md pointer-events-none z-0 overflow-hidden transition-opacity duration-500 ease-out ${
+                  visibleFondo ? 'opacity-100' : 'opacity-0'
                 }`}
               >
                 <img
@@ -106,7 +130,7 @@ function App() {
               </div>
             )}
 
-            <div className="w-full max-w-md mx-auto sm:rounded-3xl shadow-2xl overflow-hidden border border-blue-100 relative">
+            <div className="w-full max-w-md mx-auto sm:rounded-3xl shadow-xl overflow-hidden border border-[#d9a362]/30 relative">
               <div className="relative z-10">
                 <section id="inicio">
                   <CanvaHero config={config} />
@@ -127,7 +151,9 @@ function App() {
                   recepcion={config.recepcion}
                   tema={config.tema}
                 />
+
                 <FloralDivider src={tema.divisorFloresUrl} />
+
                 {config.modulos.galeria && (
                   <section id="galeria">
                     <GallerySlider
@@ -144,34 +170,53 @@ function App() {
                   <DressCode dressCode={config.dressCode} tema={config.tema} />
                 </section>
 
-              <FloralDivider src={tema.divisorFloresUrl} />
-              {config.modulos.mesaRegalos && (
-                <section id="regalos" className="w-full">
-                  <GiftRegistry regalos={config.regalos} tema={config.tema} />
-                </section>
-              )}
-              <FloralDivider src={tema.divisorFloresUrl} />
-              {config.modulos.compartirFotos && (
-                <section id="compartir-fotos" className="w-full">
-                  <SharePhotos
-                    compartirFotos={config.compartirFotos}
-                    tema={config.tema}
-                  />
-                </section>
-              )}
-<FloralDivider src={tema.divisorFloresUrl} />
+                <FloralDivider src={tema.divisorFloresUrl} />
 
-{config.modulos.rsvp && (
-  <section id="confirmacion" className="w-full">
-    <RsvpSection
-      general={config.general}
-      tema={config.tema}
-    />
-  </section>
-)}
-<FloralDivider src={tema.divisorFloresUrl} />
+                {config.modulos.mesaRegalos && (
+                  <section id="regalos" className="w-full">
+                    <GiftRegistry regalos={config.regalos} tema={config.tema} />
+                  </section>
+                )}
 
+                <FloralDivider src={tema.divisorFloresUrl} />
+
+                {config.modulos.compartirFotos && (
+                  <section id="compartir-fotos" className="w-full">
+                    <SharePhotos
+                      compartirFotos={config.compartirFotos}
+                      tema={config.tema}
+                    />
+                  </section>
+                )}
+
+                <FloralDivider src={tema.divisorFloresUrl} />
+
+                {config.modulos.rsvp && (
+                  <section
+                    id="confirmacion"
+                    ref={confirmacionRef}
+                    className="w-full"
+                  >
+                    <RsvpSection general={config.general} tema={config.tema} />
+                  </section>
+                )}
               </div>
+            </div>
+
+            <div
+              className="relative z-10 w-full max-w-md mx-auto mt-6 py-6 px-4 sm:rounded-2xl text-center space-y-2"
+              style={{ backgroundColor: '#f6f3ea' }}
+            >
+              <OrganizerFooter
+                config={config}
+                vista={vista}
+                setVista={setVista}
+                tema={tema}
+              />
+              <DeveloperContact
+                contacto={clienteMock.contactoDesarrollador}
+                tema={clienteMock.tema}
+              />
             </div>
           </>
         ) : (
@@ -191,17 +236,6 @@ function App() {
             />
           </div>
         )}
-
-        <OrganizerFooter
-          config={config}
-          vista={vista}
-          setVista={setVista}
-          tema={tema}
-        />
-        <DeveloperContact
-          contacto={clienteMock.contactoDesarrollador}
-          tema={clienteMock.tema}
-        />
       </main>
     </>
   );
