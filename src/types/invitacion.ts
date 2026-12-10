@@ -1,3 +1,5 @@
+// src/types/invitacion.ts
+
 export interface TemaConfig {
   bg: string;
   primary: string;
@@ -82,12 +84,13 @@ export interface InvitacionConfig {
   };
   media: {
     fotoHero: string;
-    tiaraUrl: string;
+    tiaraUrl?: string;
     galeria: string[];
     cancionUrl: string;
-    videoUrl: string;
+    videoUrl?: string;
   };
   ceremonia?: EventoInfo;
+  ceremoniaCivil?: EventoInfo;
   recepcion: EventoInfo;
   dressCode: {
     tipo: string;

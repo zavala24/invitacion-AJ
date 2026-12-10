@@ -5,6 +5,8 @@ import { FloralDivider } from './components/FloralDivider';
 import { CanvaHero } from './components/CanvaHero';
 import { Countdown } from './components/Countdown';
 import { CeremonySection } from './components/CeremonySection';
+import { CivilCeremony } from './components/CivilCeremony';
+import { CelebrationSection } from './components/CelebrationSection';
 import { EventDetails } from './components/EventDetails';
 import { DressCode } from './components/DressCode';
 import { GiftRegistry } from './components/GiftRegistry';
@@ -17,7 +19,7 @@ import { EnvelopeModal } from './components/EnvelopeModal';
 import { AdminDashboard } from './components/AdminDashboard';
 import { OrganizerFooter } from './components/OrganizerFooter';
 import { DeveloperContact } from './components/DeveloperContact';
-import { CelebrationSection } from './components/CelebrationSection';
+import { EventStack } from './components/EventStack';
 
 const PaperDivider = () => (
   <div className="flex items-center justify-center gap-3 w-2/3 mx-auto">
@@ -37,7 +39,10 @@ function App() {
 
   const handleOpenEnvelope = () => {
     if (audioRef.current) {
-      audioRef.current.play().then(() => setIsPlaying(true)).catch((err) => console.log(err));
+      audioRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch((err) => console.log(err));
     }
   };
 
@@ -47,7 +52,10 @@ function App() {
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
-      audioRef.current.play().then(() => setIsPlaying(true)).catch((err) => console.log(err));
+      audioRef.current
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch((err) => console.log(err));
     }
   };
 
@@ -57,20 +65,28 @@ function App() {
     <>
       {vista === 'invitacion' && (
         <>
-          {mostrarSobre && <EnvelopeModal config={config} onOpen={handleOpenEnvelope} />}
-          <MusicPlayer ref={audioRef} isPlaying={isPlaying} onToggle={handleToggleMusic} />
+          {mostrarSobre && (
+            <EnvelopeModal config={config} onOpen={handleOpenEnvelope} />
+          )}
+          <MusicPlayer
+            ref={audioRef}
+            isPlaying={isPlaying}
+            onToggle={handleToggleMusic}
+          />
         </>
       )}
 
       <main
         className="min-h-screen py-6 px-3 sm:px-6 font-body transition-colors duration-300"
-        style={{
-          backgroundColor: tema.bg,
-          '--color-primary': tema.primary,
-          '--color-primary-hover': tema.primaryHover,
-          '--color-accent': tema.accent,
-          '--color-text': tema.text,
-        } as React.CSSProperties}
+        style={
+          {
+            backgroundColor: tema.bg,
+            '--color-primary': tema.primary,
+            '--color-primary-hover': tema.primaryHover,
+            '--color-accent': tema.accent,
+            '--color-text': tema.text,
+          } as React.CSSProperties
+        }
       >
         {vista === 'invitacion' ? (
           <>
@@ -103,31 +119,42 @@ function App() {
 
                 <FloralDivider src={tema.divisorFloresUrl} />
 
-                <section id="ceremonia" className="px-0">
-                    <CeremonySection
-                      general={config.general}
-                      ceremonia={config.ceremonia}
-                      tema={config.tema}
-                    />
-                    <CelebrationSection
-                      general={config.general}
-                      recepcion={config.recepcion}
-                      tema={config.tema}
-                  />
-                </section>
-              <FloralDivider src={tema.divisorFloresUrl} />
+                <EventStack
+                  general={config.general}
+                  ceremonia={config.ceremonia}
+                  ceremoniaCivil={config.ceremoniaCivil}
+                  recepcion={config.recepcion}
+                  tema={config.tema}
+                />
+                <FloralDivider src={tema.divisorFloresUrl} />
                 {config.modulos.galeria && (
                   <section id="galeria">
-                    <GallerySlider fotos={config.media.galeria} tema={config.tema} />
+                    <GallerySlider
+                      fotos={config.media.galeria}
+                      subtitulo={config.general.frase}
+                      tema={config.tema}
+                    />
                   </section>
                 )}
-              <FloralDivider src={tema.divisorFloresUrl} />
-                              <section id="vestimenta" className="px-4 py-2">
+
+                <FloralDivider src={tema.divisorFloresUrl} />
+
+                <section id="vestimenta" className="px-4 py-2">
                   <DressCode dressCode={config.dressCode} tema={config.tema} />
                 </section>
-                <section id="itinerario">
-                  <Itinerary tema={config.tema} />
-                </section>
+
+              <FloralDivider src={tema.divisorFloresUrl} />
+{config.modulos.mesaRegalos && (
+  <section id="regalos" className="w-full">
+    <GiftRegistry regalos={config.regalos} tema={config.tema} />
+  </section>
+)}
+              <FloralDivider src={tema.divisorFloresUrl} />
+                {config.modulos.itinerario && (
+                  <section id="itinerario">
+                    <Itinerary tema={config.tema} />
+                  </section>
+                )}
 
                 <section id="detalles" className="px-0 py-2">
                   <EventDetails
@@ -149,12 +176,18 @@ function App() {
 
                 {config.modulos.compartirFotos && (
                   <section id="compartir-fotos">
-                    <SharePhotos compartirFotos={config.compartirFotos} tema={config.tema} />
+                    <SharePhotos
+                      compartirFotos={config.compartirFotos}
+                      tema={config.tema}
+                    />
                   </section>
                 )}
 
                 {config.modulos.rsvp && (
-                  <section id="rsvp" className="relative overflow-hidden pt-0 pb-12 px-4 text-center">
+                  <section
+                    id="rsvp"
+                    className="relative overflow-hidden pt-0 pb-12 px-4 text-center"
+                  >
                     <div
                       className="absolute inset-0 bg-cover bg-center opacity-95 pointer-events-none z-0"
                       style={{
@@ -189,8 +222,16 @@ function App() {
           </div>
         )}
 
-        <OrganizerFooter config={config} vista={vista} setVista={setVista} tema={tema} />
-        <DeveloperContact contacto={clienteMock.contactoDesarrollador} tema={clienteMock.tema} />
+        <OrganizerFooter
+          config={config}
+          vista={vista}
+          setVista={setVista}
+          tema={tema}
+        />
+        <DeveloperContact
+          contacto={clienteMock.contactoDesarrollador}
+          tema={clienteMock.tema}
+        />
       </main>
     </>
   );
