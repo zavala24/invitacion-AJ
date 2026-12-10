@@ -51,6 +51,13 @@ export interface CompartirFotosConfig {
   driveUrl?: string;
   qrUrl?: string;
 }
+
+export interface MusicaConfig {
+  titulo?: string;
+  url?: string;
+  artista?: string;
+}
+
 export interface ModulosConfig {
   cuentaRegresiva: boolean;
   galeria: boolean;
@@ -91,6 +98,7 @@ export interface InvitacionConfig {
     cancionUrl: string;
     videoUrl?: string;
   };
+  musica?: MusicaConfig;
   ceremonia?: EventoInfo;
   ceremoniaCivil?: EventoInfo;
   recepcion: EventoInfo;

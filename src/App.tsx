@@ -85,6 +85,9 @@ function App() {
 
   const fondoFijo = tema.fondoTemplateUrl || tema.fondoUrl;
   const visibleFondo = Boolean(fondoFijo && mostrarFondoFijo && !pasoConfirmacion);
+  const fuenteElegante = `"${tema?.fuenteElegante || 'Cormorant Garamond'}", "Cormorant Garamond", "Playfair Display", Georgia, serif`;
+  const tituloCancion = config.musica?.titulo || 'Dios bendiga nuestro amor';
+  const audioSrc = config.musica?.url || '/musica.mp3';
 
   return (
     <>
@@ -97,12 +100,15 @@ function App() {
             ref={audioRef}
             isPlaying={isPlaying}
             onToggle={handleToggleMusic}
+            tituloCancion={tituloCancion}
+            fuenteElegante={fuenteElegante}
+            audioSrc={audioSrc}
           />
         </>
       )}
 
       <main
-        className="min-h-screen py-6 px-3 sm:px-6 font-body transition-colors duration-300"
+        className="min-h-screen py-0 px-0 sm:py-6 sm:px-6 font-body transition-colors duration-300"
         style={
           {
             backgroundColor: tema.bg || '#f6f3ea',
@@ -130,7 +136,7 @@ function App() {
               </div>
             )}
 
-            <div className="w-full max-w-md mx-auto sm:rounded-3xl shadow-xl overflow-hidden border border-[#d9a362]/30 relative">
+            <div className="w-full max-w-md mx-auto rounded-none sm:rounded-3xl sm:shadow-xl overflow-x-clip border-0 sm:border sm:border-[#d9a362]/30 relative">
               <div className="relative z-10">
                 <section id="inicio">
                   <CanvaHero config={config} />
@@ -204,7 +210,7 @@ function App() {
             </div>
 
             <div
-              className="relative z-10 w-full max-w-md mx-auto mt-6 py-6 px-4 sm:rounded-2xl text-center space-y-2"
+              className="relative z-10 w-full max-w-md mx-auto mt-6 py-6 px-4 rounded-none sm:rounded-2xl text-center space-y-2"
               style={{ backgroundColor: '#f6f3ea' }}
             >
               <OrganizerFooter

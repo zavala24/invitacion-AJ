@@ -27,6 +27,10 @@ export const clienteMock: InvitacionConfig = {
     fechaTexto: '24 de Abril de 2027',
     fechaLimite: '2027-04-10',
   },
+  musica: {
+    titulo: 'Dios bendiga nuestro amor',
+    url: '/musica.mp3',
+  },
   media: {
     fotoHero: '/AJ-wedding.png',
     galeria: Array.from(
