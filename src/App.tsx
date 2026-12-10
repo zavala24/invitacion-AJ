@@ -1,20 +1,23 @@
+import { useRef, useState } from 'react';
 import clienteMock from './data/config';
+import { useScrollBackground } from './hooks/useScrollBackground';
+import { FloralDivider } from './components/FloralDivider';
 import { CanvaHero } from './components/CanvaHero';
 import { Countdown } from './components/Countdown';
+import { CeremonySection } from './components/CeremonySection';
 import { EventDetails } from './components/EventDetails';
 import { DressCode } from './components/DressCode';
 import { GiftRegistry } from './components/GiftRegistry';
 import { RSVPForm } from './components/RSVPForm';
 import { MusicPlayer } from './components/MusicPlayer';
-import { useRef, useState } from 'react';
 import { Itinerary } from './components/Itinerary';
-import { Navbar } from './components/Navbar';
 import { GallerySlider } from './components/GallerySlider';
 import { SharePhotos } from './components/SharePhotos';
 import { EnvelopeModal } from './components/EnvelopeModal';
 import { AdminDashboard } from './components/AdminDashboard';
 import { OrganizerFooter } from './components/OrganizerFooter';
 import { DeveloperContact } from './components/DeveloperContact';
+import { CelebrationSection } from './components/CelebrationSection';
 
 const PaperDivider = () => (
   <div className="flex items-center justify-center gap-3 w-2/3 mx-auto">
@@ -29,6 +32,8 @@ function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [vista, setVista] = useState<'invitacion' | 'admin'>('invitacion');
+  const [mostrarSobre, setMostrarSobre] = useState(false);
+  const mostrarFondoFijo = useScrollBackground(150);
 
   const handleOpenEnvelope = () => {
     if (audioRef.current) {
@@ -46,16 +51,18 @@ function App() {
     }
   };
 
+  const fondoFijo = tema.fondoTemplateUrl || tema.fondoUrl;
+
   return (
     <>
       {vista === 'invitacion' && (
         <>
-          <EnvelopeModal config={config} onOpen={handleOpenEnvelope} />
+          {mostrarSobre && <EnvelopeModal config={config} onOpen={handleOpenEnvelope} />}
           <MusicPlayer ref={audioRef} isPlaying={isPlaying} onToggle={handleToggleMusic} />
         </>
       )}
 
-      <main 
+      <main
         className="min-h-screen py-6 px-3 sm:px-6 font-body transition-colors duration-300"
         style={{
           backgroundColor: tema.bg,
@@ -67,28 +74,99 @@ function App() {
       >
         {vista === 'invitacion' ? (
           <>
-            <Navbar />
-            <div 
-              className="w-full max-w-md mx-auto sm:rounded-3xl shadow-2xl overflow-hidden border border-blue-100 bg-white relative bg-cover bg-center bg-repeat-y"
-              style={{ backgroundImage: "url('/fondoXV.png')" }}
-            >
+            {fondoFijo && (
+              <div
+                aria-hidden="true"
+                className={`fixed inset-y-0 left-1/2 -translate-x-1/2 w-full max-w-md pointer-events-none z-0 overflow-hidden transition-opacity duration-300 ${
+                  mostrarFondoFijo ? 'opacity-100' : 'opacity-0'
+                }`}
+              >
+                <img
+                  src={fondoFijo}
+                  alt=""
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            )}
+
+            <div className="w-full max-w-md mx-auto sm:rounded-3xl shadow-2xl overflow-hidden border border-blue-100 relative">
               <div className="relative z-10">
-                <section id="inicio"><CanvaHero config={config} /></section>
+                <section id="inicio">
+                  <CanvaHero config={config} />
+                </section>
+
+                <FloralDivider src={tema.divisorFloresUrl} />
+
+                {config.modulos.cuentaRegresiva && (
+                  <Countdown general={config.general} tema={config.tema} />
+                )}
+
+                <FloralDivider src={tema.divisorFloresUrl} />
+
+                <section id="ceremonia" className="px-0">
+                    <CeremonySection
+                      general={config.general}
+                      ceremonia={config.ceremonia}
+                      tema={config.tema}
+                    />
+                    <CelebrationSection
+                      general={config.general}
+                      recepcion={config.recepcion}
+                      tema={config.tema}
+                  />
+                </section>
+
+                {config.modulos.galeria && (
+                  <section id="galeria">
+                    <GallerySlider fotos={config.media.galeria} tema={config.tema} />
+                  </section>
+                )}
+
+                <section id="itinerario">
+                  <Itinerary tema={config.tema} />
+                </section>
+
+                <section id="detalles" className="px-0 py-2">
+                  <EventDetails
+                    ceremonia={config.ceremonia}
+                    recepcion={config.recepcion}
+                    tema={config.tema}
+                  />
+                </section>
+
+                <section id="vestimenta" className="px-4 py-2">
+                  <DressCode dressCode={config.dressCode} tema={config.tema} />
+                </section>
+
                 <PaperDivider />
-                {config.modulos.cuentaRegresiva && <section id="contador" className="px-0 py-2"><Countdown general={config.general} tema={config.tema} /></section>}
+
+                {config.modulos.mesaRegalos && (
+                  <section id="regalos" className="px-4 py-2">
+                    <GiftRegistry regalos={config.regalos} tema={config.tema} />
+                  </section>
+                )}
+
                 <PaperDivider />
-                {config.modulos.galeria && <section id="galeria"><GallerySlider fotos={config.media.galeria} tema={config.tema} /></section>}
-                <section id="itinerario"><Itinerary tema={config.tema} /></section>
-                <section id="detalles" className="px-0 py-2"><EventDetails ceremonia={config.ceremonia} recepcion={config.recepcion} tema={config.tema} /></section>
-                <section id="vestimenta" className="px-4 py-2"><DressCode dressCode={config.dressCode} tema={config.tema} /></section>
-                <PaperDivider />
-                {config.modulos.mesaRegalos && <section id="regalos" className="px-4 py-2"><GiftRegistry regalos={config.regalos} tema={config.tema} /></section>}
-                <PaperDivider />
-                {config.modulos.compartirFotos && <section id="compartir-fotos"><SharePhotos compartirFotos={config.compartirFotos} tema={config.tema} /></section>}
+
+                {config.modulos.compartirFotos && (
+                  <section id="compartir-fotos">
+                    <SharePhotos compartirFotos={config.compartirFotos} tema={config.tema} />
+                  </section>
+                )}
+
                 {config.modulos.rsvp && (
                   <section id="rsvp" className="relative overflow-hidden pt-0 pb-12 px-4 text-center">
-                    <div className="absolute inset-0 bg-cover bg-center opacity-95 pointer-events-none z-0" style={{ backgroundImage: "url('/footerTemplateXV.png')" }} />
-                    <div><RSVPForm general={config.general} tema={config.tema} /></div>
+                    <div
+                      className="absolute inset-0 bg-cover bg-center opacity-95 pointer-events-none z-0"
+                      style={{
+                        backgroundImage: tema.footerTemplateUrl
+                          ? `url('${tema.footerTemplateUrl}')`
+                          : undefined,
+                      }}
+                    />
+                    <div>
+                      <RSVPForm general={config.general} tema={config.tema} />
+                    </div>
                   </section>
                 )}
               </div>
@@ -104,13 +182,15 @@ function App() {
                 ← Volver a la Invitación
               </button>
             </div>
-            <AdminDashboard tema={config.tema} passwordCorrecta={config.adminPassword} slug={config.slug} />
+            <AdminDashboard
+              tema={config.tema}
+              passwordCorrecta={config.adminPassword}
+              slug={config.slug}
+            />
           </div>
         )}
 
-        {/* COMPONENTE EXTERNO DEL PIE DE PÁGINA Y MODALES DE ORGANIZADOR */}
         <OrganizerFooter config={config} vista={vista} setVista={setVista} tema={tema} />
-        {/* Sección de contacto del desarrollador / agencia */}
         <DeveloperContact contacto={clienteMock.contactoDesarrollador} tema={clienteMock.tema} />
       </main>
     </>

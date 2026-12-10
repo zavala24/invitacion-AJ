@@ -1,13 +1,12 @@
-// src/types/invitacion.ts
-
 export interface TemaConfig {
   bg: string;
   primary: string;
   primaryHover: string;
   accent: string;
   text: string;
-  mainTemplateUrl: string;
   fondoUrl?: string;
+  fondoTemplateUrl?: string;
+  divisorFloresUrl?: string;
   footerTemplateUrl?: string;
   colorTextoPrincipal: string;
   colorFrase: string;
@@ -98,7 +97,7 @@ export interface InvitacionConfig {
     tiendas: { nombre: string; url: string }[];
     banco: { banco: string; clabe: string; titular: string };
   };
-  modulos: ModulosConfig; // 👈 Usamos la interfaz ModulosConfig definida arriba
+  modulos: ModulosConfig;
   sobre?: SobreConfig;
   padres?: PadresYPadrinosConfig;
   compartirFotos?: CompartirFotosConfig;

@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import type { InvitacionConfig } from '../types/invitacion';
+import { useCountdown } from '../hooks/useCountdown';
 
 interface CountdownProps {
   general: InvitacionConfig['general'];
@@ -7,132 +8,87 @@ interface CountdownProps {
 }
 
 export const Countdown: React.FC<CountdownProps> = ({ general, tema }) => {
-  // Parseo dinámico de la fecha de evento desde general.fechaIso (ej. "2026-11-15T16:00:00")
-  const dateObj = new Date(general.fechaIso);
-  const targetDate = dateObj.getTime();
+  const timeLeft = useCountdown(general.fechaIso);
 
-  // Formateadores locales en español
-  const mes = new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(dateObj);
-  const diaSemana = new Intl.DateTimeFormat('es-ES', { weekday: 'long' }).format(dateObj);
-  const diaNumero = dateObj.getDate();
-  const anio = dateObj.getFullYear();
+  const fuenteElegante = `"${tema.fuenteElegante}", "Playfair Display", serif`;
+  const colorChampagne = tema.accent;
+  const colorNumero = tema.text;
 
-  const [timeLeft, setTimeLeft] = useState({
-    dias: '00',
-    horas: '00',
-    minutos: '00',
-    segundos: '00',
-  });
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const now = new Date().getTime();
-      const difference = targetDate - now;
-
-      if (difference > 0) {
-        const d = Math.floor(difference / (1000 * 60 * 60 * 24));
-        const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-        const s = Math.floor((difference % (1000 * 60)) / 1000);
-
-        setTimeLeft({
-          dias: d < 10 ? `0${d}` : `${d}`,
-          horas: h < 10 ? `0${h}` : `${h}`,
-          minutos: m < 10 ? `0${m}` : `${m}`,
-          segundos: s < 10 ? `0${s}` : `${s}`,
-        });
-      }
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [targetDate]);
-
-  const azulMarino = tema.primary || '#31496a';
+  const unidades = [
+    { valor: timeLeft.dias, etiqueta: 'Días' },
+    { valor: timeLeft.horas, etiqueta: 'hr' },
+    { valor: timeLeft.minutos, etiqueta: 'min' },
+    { valor: timeLeft.segundos, etiqueta: 'seg' },
+  ];
 
   return (
-    <section 
-      className="relative w-full text-center pt-8 pb-12 px-4 my-2 overflow-hidden select-none bg-cover bg-center bg-no-repeat" 
-      style={{ backgroundImage: "url('/CVFondo.png')" }}
+    <section
+      className="relative w-full min-h-[580px] flex items-center justify-center px-4 py-24 overflow-hidden select-none"
+      style={{ backgroundColor: '#f6f3ea' }}
     >
-      {/* CONTENIDO PRINCIPAL SOBREPUESTO */}
-      <div className="relative z-10 max-w-md mx-auto space-y-7">
+      <div className="relative z-10 w-full max-w-md mx-auto text-center flex flex-col items-center justify-center space-y-6">
+        <p
+          className="text-4xl sm:text-5xl font-normal tracking-wide"
+          style={{
+            color: colorChampagne,
+            fontFamily: fuenteElegante,
+          }}
+        >
+          Faltan
+        </p>
 
-        {/* ENCABEZADO Y FECHA DINÁMICA */}
-        <div className="space-y-3">
-          <p className="text-[11px] sm:text-xs font-bold tracking-[0.3em] uppercase text-[#d9a362]">
-            LOS ESPERAMOS:
-          </p>
-
-          {/* MES DINÁMICO */}
-          <h2 
-            className="text-3xl sm:text-4xl font-bold tracking-[0.25em] uppercase py-1 drop-shadow-xs"
-            style={{ 
-              color: azulMarino, 
-              fontFamily: '"Cormorant Garamond", "Playfair Display", serif' 
-            }}
-          >
-            {mes}
-          </h2>
-
-          {/* DÍA DE LA SEMANA, NÚMERO Y AÑO DINÁMICOS COMPACTADOS */}
-          <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 pt-1">
-            <div className="flex items-center gap-1.5">
-              <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#d9a362]">
-                {diaSemana}
-              </span>
-              <span className="h-[1px] w-3 sm:w-5 bg-[#d9a362]/60" />
-            </div>
-
-            <span 
-              className="text-4xl sm:text-5xl font-normal px-1.5 text-[#31496a] leading-none"
-              style={{ fontFamily: '"Cormorant Garamond", serif' }}
-            >
-              {diaNumero}
-            </span>
-
-            <div className="flex items-center gap-1.5">
-              <span className="h-[1px] w-3 sm:w-5 bg-[#d9a362]/60" />
-              <span className="text-xs sm:text-sm font-bold tracking-widest uppercase text-[#d9a362]">
-                {anio}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* SUBTÍTULO "FALTA MUY POCO" CON LÍNEAS MÁS CORTAS */}
-        <div className="flex items-center justify-center gap-2.5 pt-1">
-          <span className="h-[1px] w-5 sm:w-8 bg-[#d9a362]/60" />
-          <span className="text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[#d9a362]">
-            Falta muy poco
-          </span>
-          <span className="h-[1px] w-5 sm:w-8 bg-[#d9a362]/60" />
-        </div>
-
-        {/* TARJETAS DEL CONTADOR */}
-        <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5 pt-1">
-          {[
-            { label: 'DÍAS', value: timeLeft.dias },
-            { label: 'HORAS', value: timeLeft.horas },
-            { label: 'MINUTOS', value: timeLeft.minutos },
-            { label: 'SEGUNDOS', value: timeLeft.segundos },
-          ].map((item, idx) => (
+        <div className="grid grid-cols-4 items-center w-full py-2">
+          {unidades.map((item, index) => (
             <div
-              key={idx}
-              className="flex flex-col items-center justify-center py-3.5 sm:py-4 px-1 rounded-2xl bg-white/85 backdrop-blur-md border border-[#d9a362]/40 shadow-lg shadow-[#31496a]/5 transition-transform duration-300 hover:scale-105"
+              key={item.etiqueta}
+              className={`flex flex-col items-center justify-center px-1 ${
+                index < 3 ? 'border-r border-[#8d9685]/60' : ''
+              }`}
             >
-              <span 
-                className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#31496a] leading-none"
-                style={{ fontFamily: '"Cormorant Garamond", serif' }}
+              <span
+                className="text-3xl sm:text-4xl font-normal leading-none tabular-nums"
+                style={{
+                  color: colorNumero,
+                  fontFamily: fuenteElegante,
+                }}
               >
-                {item.value}
+                {item.valor}
               </span>
-              <span className="text-[8px] sm:text-[10px] font-bold tracking-widest text-[#d9a362] uppercase mt-1.5">
-                {item.label}
+              <span
+                className="text-sm sm:text-base font-normal mt-2"
+                style={{
+                  color: colorChampagne,
+                  fontFamily: fuenteElegante,
+                }}
+              >
+                {item.etiqueta}
               </span>
             </div>
           ))}
         </div>
 
+        <div className="pt-1 flex flex-col items-center space-y-2.5">
+          <svg
+            viewBox="0 0 24 24"
+            className="w-6 h-6 fill-current"
+            style={{ color: colorChampagne }}
+            aria-hidden="true"
+          >
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+
+          {general.fechaTexto && (
+            <p
+              className="text-xl sm:text-2xl tracking-[0.16em]"
+              style={{
+                color: colorChampagne,
+                fontFamily: fuenteElegante,
+              }}
+            >
+              {general.fechaTexto}
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );

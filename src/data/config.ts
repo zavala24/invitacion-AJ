@@ -1,8 +1,8 @@
 import type { InvitacionConfig } from '../types/invitacion';
 
 export const clienteMock: InvitacionConfig = {
-  slug: "lia-xv",
-  adminPassword: "gisel2026",
+  slug: "AJ-wedding",
+  adminPassword: "aj2027",
   paquete: "premium",
   tema: {
     bg: "#f8f9fa",
@@ -10,9 +10,10 @@ export const clienteMock: InvitacionConfig = {
     primaryHover: "#243750",
     accent: "#d9a362",
     text: "#1e293b",
-    mainTemplateUrl: "/mainTemplateXV.png",
-    fondoUrl: "/CVFondo.png",
+    fondoUrl: "/Fondo.png",
+    fondoTemplateUrl: "/FondoTemplate.png",
     footerTemplateUrl: "/footerTemplateXV.png",
+    divisorFloresUrl: "/flores-divisor.png",
     colorTextoPrincipal: "#31496a",
     colorFrase: "#d9a362",
     fuenteElegante: "Cormorant Garamond",
@@ -20,26 +21,21 @@ export const clienteMock: InvitacionConfig = {
     tamanoTitulo: "text-2xl"
   },
   general: {
-    nombre: "Gisel",
-    evento: "MIS XV AÑOS",
-    frase: "Hay momentos en la vida que son inolvidables...",
-    fechaIso: "2026-11-27T16:00:00",
-    fechaTexto: "27 de Noviembre de 2026",
-    fechaLimite: "2026-11-26T23:59:59-07:00",
+    nombre: "Andrea & Julio",
+    evento: "Nuestra Boda",
+    frase: "",
+    fechaIso: "2027-04-24T17:00:00",
+    fechaTexto: "24 de Abril de 2027",
+    fechaLimite: "",
   },
   padres: {
-    frasePadres: "Con la bendición de Dios y el amor de mis padres:",
-    mama: "Lumi Flores Lara ",
-    papa: "Luis Zamora Haros",
-    padrinos: [
-      {
-        titulo: "Mis Padrinos",
-        nombres: ["Padrino Uno", "Padrina Dos"]
-      }
-    ]
+    frasePadres: "",
+    mama: "",
+    papa: "",
+    padrinos: []
   },
   media: {
-    fotoHero: "/mainTemplateXV.png",
+    fotoHero: "/AJ-wedding.png",
     tiaraUrl: "/tiara.png",
     galeria: [
       "/sesionFotos/XV-2.png",
@@ -49,6 +45,12 @@ export const clienteMock: InvitacionConfig = {
     ],
     cancionUrl: "/musica.mp3",
     videoUrl: ""
+  },
+  ceremonia: {
+    lugar: "Parroquia Nuestra Señora de Guadalupe",
+    direccion: "Calle 5 de Febrero 315, Centro, 85000 Cdad. Obregón, Son.",
+    hora: "5:00 PM",
+    googleMapsUrl: "https://maps.google.com/?q=Parroquia+Nuestra+Senora+de+Guadalupe+Ciudad+Obregon"
   },
   recepcion: {
     lugar: "Quinta Flor",
@@ -85,12 +87,11 @@ export const clienteMock: InvitacionConfig = {
     accesoOrganizador: true
   },
   contactoDesarrollador: {
-  telefono: "6441565045",
-  instagramUrl: "https://www.instagram.com/ateliers_julian/",
-  instagramUser: "@ateliers_julian",
-  mensajeWhatsApp: "¡Hola! Me interesa cotizar una invitación digital."
-},
+    telefono: "6441565045",
+    instagramUrl: "https://www.instagram.com/ateliers_julian/",
+    instagramUser: "@ateliers_julian",
+    mensajeWhatsApp: "¡Hola! Me interesa cotizar una invitación digital."
+  },
 };
 
-// EXPORTACIÓN POR DEFECTO PARA EVITAR EL ERROR DE IMPORTACIÓN
 export default clienteMock;
