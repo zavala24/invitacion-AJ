@@ -20,6 +20,7 @@ import { AdminDashboard } from './components/AdminDashboard';
 import { OrganizerFooter } from './components/OrganizerFooter';
 import { DeveloperContact } from './components/DeveloperContact';
 import { EventStack } from './components/EventStack';
+import { RsvpSection } from './components/RsvpSection';
 
 const PaperDivider = () => (
   <div className="flex items-center justify-center gap-3 w-2/3 mx-auto">
@@ -144,63 +145,32 @@ function App() {
                 </section>
 
               <FloralDivider src={tema.divisorFloresUrl} />
-{config.modulos.mesaRegalos && (
-  <section id="regalos" className="w-full">
-    <GiftRegistry regalos={config.regalos} tema={config.tema} />
-  </section>
-)}
+              {config.modulos.mesaRegalos && (
+                <section id="regalos" className="w-full">
+                  <GiftRegistry regalos={config.regalos} tema={config.tema} />
+                </section>
+              )}
               <FloralDivider src={tema.divisorFloresUrl} />
-                {config.modulos.itinerario && (
-                  <section id="itinerario">
-                    <Itinerary tema={config.tema} />
-                  </section>
-                )}
-
-                <section id="detalles" className="px-0 py-2">
-                  <EventDetails
-                    ceremonia={config.ceremonia}
-                    recepcion={config.recepcion}
+              {config.modulos.compartirFotos && (
+                <section id="compartir-fotos" className="w-full">
+                  <SharePhotos
+                    compartirFotos={config.compartirFotos}
                     tema={config.tema}
                   />
                 </section>
+              )}
+<FloralDivider src={tema.divisorFloresUrl} />
 
-                <PaperDivider />
+{config.modulos.rsvp && (
+  <section id="confirmacion" className="w-full">
+    <RsvpSection
+      general={config.general}
+      tema={config.tema}
+    />
+  </section>
+)}
+<FloralDivider src={tema.divisorFloresUrl} />
 
-                {config.modulos.mesaRegalos && (
-                  <section id="regalos" className="px-4 py-2">
-                    <GiftRegistry regalos={config.regalos} tema={config.tema} />
-                  </section>
-                )}
-
-                <PaperDivider />
-
-                {config.modulos.compartirFotos && (
-                  <section id="compartir-fotos">
-                    <SharePhotos
-                      compartirFotos={config.compartirFotos}
-                      tema={config.tema}
-                    />
-                  </section>
-                )}
-
-                {config.modulos.rsvp && (
-                  <section
-                    id="rsvp"
-                    className="relative overflow-hidden pt-0 pb-12 px-4 text-center"
-                  >
-                    <div
-                      className="absolute inset-0 bg-cover bg-center opacity-95 pointer-events-none z-0"
-                      style={{
-                        backgroundImage: tema.footerTemplateUrl
-                          ? `url('${tema.footerTemplateUrl}')`
-                          : undefined,
-                      }}
-                    />
-                    <div>
-                      <RSVPForm general={config.general} tema={config.tema} />
-                    </div>
-                  </section>
-                )}
               </div>
             </div>
           </>

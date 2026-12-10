@@ -44,11 +44,13 @@ export interface PadresYPadrinosConfig {
 
 export interface CompartirFotosConfig {
   titulo?: string;
+  subtitulo?: string;
   descripcion?: string;
-  driveUrl: string;
+  instruccion?: string;
+  textoBoton?: string;
+  driveUrl?: string;
   qrUrl?: string;
 }
-
 export interface ModulosConfig {
   cuentaRegresiva: boolean;
   galeria: boolean;
