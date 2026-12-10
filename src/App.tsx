@@ -115,13 +115,16 @@ function App() {
                       tema={config.tema}
                   />
                 </section>
-
+              <FloralDivider src={tema.divisorFloresUrl} />
                 {config.modulos.galeria && (
                   <section id="galeria">
                     <GallerySlider fotos={config.media.galeria} tema={config.tema} />
                   </section>
                 )}
-
+              <FloralDivider src={tema.divisorFloresUrl} />
+                              <section id="vestimenta" className="px-4 py-2">
+                  <DressCode dressCode={config.dressCode} tema={config.tema} />
+                </section>
                 <section id="itinerario">
                   <Itinerary tema={config.tema} />
                 </section>
@@ -132,10 +135,6 @@ function App() {
                     recepcion={config.recepcion}
                     tema={config.tema}
                   />
-                </section>
-
-                <section id="vestimenta" className="px-4 py-2">
-                  <DressCode dressCode={config.dressCode} tema={config.tema} />
                 </section>
 
                 <PaperDivider />

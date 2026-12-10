@@ -1,100 +1,145 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { InvitacionConfig } from '../types/invitacion';
 
 interface DressCodeProps {
-  dressCode: InvitacionConfig['dressCode'];
+  dressCode?: InvitacionConfig['dressCode'];
   tema: InvitacionConfig['tema'];
 }
 
+const MoñoIcono = ({ color }: { color: string }) => (
+  <svg
+    viewBox="0 0 110 56"
+    className="w-28 h-14 mx-auto"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M47 28 L16 12 C12 10 10 14 11 28 C10 42 12 46 16 44 Z"
+      stroke={color}
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M63 28 L94 12 C98 10 100 14 99 28 C100 42 98 46 94 44 Z"
+      stroke={color}
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    />
+    <rect
+      x="47"
+      y="20"
+      width="16"
+      height="16"
+      rx="4"
+      fill="#f7f4eb"
+      stroke={color}
+      strokeWidth="1.6"
+    />
+  </svg>
+);
+
 export const DressCode: React.FC<DressCodeProps> = ({ dressCode, tema }) => {
-  const doradoHex = '#d9a362';
-  const azulMarino = tema.primary || '#31496a';
+  const [mostrarDetalles, setMostrarDetalles] = useState(false);
+
+  const fuenteElegante = `"${tema.fuenteElegante}", "Cormorant Garamond", serif`;
+  const colorTexto = tema.text || '#3b3732';
+  const colorDorado = tema.accent || '#c4a97d';
+  const colorBoton = '#a69374';
+
+  const tipoVestimenta = dressCode?.tipo || 'Formal / Elegante';
+  const notaSubtitulo = 'Una orientación para tu vestimenta';
 
   return (
-    <section className="relative w-full text-center pt-2 pb-10 px-4 my-2 overflow-hidden select-none">
-      <div className="relative z-10 max-w-md mx-auto space-y-6">
-        
-        {/* ÍCONO ILUSTRATIVO DE VESTIMENTA EN CÍRCULO CON BORDE DORADO */}
-        <div className="flex justify-center">
-          <div 
-            className="w-16 h-16 rounded-full flex items-center justify-center border-2 shadow-sm bg-white/80 backdrop-blur-sm transition-transform duration-300 hover:scale-105"
-            style={{ borderColor: doradoHex, color: azulMarino }}
-          >
-            <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-            </svg>
-          </div>
-        </div>
-
-        {/* ENCABEZADO Y LÍNEAS DECORATIVAS */}
-        <div className="flex items-center justify-center gap-3 w-full">
-          <span className="h-[1px] w-10 sm:w-14" style={{ backgroundColor: `${doradoHex}88` }} />
-          <h2 
-            className="font-heading text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase"
-            style={{ color: azulMarino }}
-          >
-            CÓDIGO DE VESTIMENTA
-          </h2>
-          <span className="h-[1px] w-10 sm:w-14" style={{ backgroundColor: `${doradoHex}88` }} />
-        </div>
-
-        {/* TIPO DE VESTIMENTA DESTACADO */}
-        <h3 
-          className="text-2xl sm:text-3xl font-bold tracking-[0.15em] uppercase drop-shadow-xs"
-          style={{ 
-            color: azulMarino, 
-            fontFamily: '"Cormorant Garamond", "Playfair Display", serif' 
+    <section className="relative w-full flex items-center justify-center px-4 sm:px-6 pt-14 sm:pt-16 pb-12 select-none">
+      {/* TARJETA CREMA MÁS ANCHA Y CON MAYOR ALTURA */}
+      <div className="relative z-10 w-full max-w-md mx-auto rounded-3xl bg-[#f7f4eb] shadow-2xl overflow-hidden text-center border border-white/60 px-7 sm:px-9 py-12 sm:py-14">
+        <h2
+          className="text-3xl sm:text-4xl font-normal tracking-wide leading-tight"
+          style={{
+            color: colorTexto,
+            fontFamily: fuenteElegante,
           }}
         >
-          {dressCode.tipo || 'FORMAL / ELEGANTE'}
-        </h3>
+          Dress Code
+        </h2>
 
-        {/* TARJETA GLASSMORPHISM CON LA NOTA DE COLORES RESERVADOS Y FAMILIA */}
-        <div 
-          className="p-5 rounded-2xl bg-white/85 backdrop-blur-md border shadow-lg shadow-[#31496a]/5 space-y-4 text-center"
-          style={{ borderColor: `${doradoHex}55` }}
-        >
-          <div className="space-y-1">
-            <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#d9a362]">
-              RESERVACIÓN DE COLORES
-            </span>
-            <p className="text-xs sm:text-sm text-slate-700 font-light leading-relaxed pt-1">
-              Les pedimos amablemente considerar la siguiente paleta para acompañarnos en esta noche tan especial:
-            </p>
-          </div>
-
-          {/* PALETA DE INDICACIÓN VISUAL DE COLORES */}
-          <div className="grid grid-cols-2 gap-3 pt-1">
-            {/* OPCIÓN FAMILIA */}
-            <div className="flex flex-col items-center p-3 rounded-xl bg-slate-900/5 border border-slate-200">
-              <span className="w-5 h-5 rounded-full bg-black shadow-xs mb-1.5 border border-slate-300" />
-              <span className="text-[10px] font-bold tracking-wider text-slate-800 uppercase">
-                FAMILIA
-              </span>
-              <span className="text-[9px] text-slate-500 font-medium uppercase mt-0.5">
-                Vestimenta en Negro
-              </span>
-            </div>
-
-            {/* OPCIÓN QUINCEAÑERA */}
-            <div className="flex flex-col items-center p-3 rounded-xl bg-[#31496a]/5 border border-[#31496a]/20">
-              <span className="w-5 h-5 rounded-full bg-[#31496a] shadow-xs mb-1.5 border border-[#d9a362]" />
-              <span className="text-[10px] font-bold tracking-wider text-[#31496a] uppercase">
-                EXCLUSIVO XV
-              </span>
-              <span className="text-[9px] text-slate-500 font-medium uppercase mt-0.5">
-                Azul y sus tonalidades
-              </span>
-            </div>
-          </div>
-
-          {/* NOTA ACLARATORIA FINAL */}
-          <p className="text-[11px] italic text-slate-500 pt-1 border-t border-slate-100">
-            "Agradecemos su apoyo para lucir juntos en las fotos de recuerdo."
-          </p>
+        {/* ÍCONO DE MOÑO */}
+        <div className="my-10 sm:my-12 flex justify-center">
+          <MoñoIcono color={colorDorado} />
         </div>
 
+        {/* SUBTÍTULO */}
+        <p
+          className="text-sm sm:text-base font-light leading-snug mb-8"
+          style={{
+            color: colorTexto,
+            fontFamily: fuenteElegante,
+          }}
+        >
+          {notaSubtitulo}
+        </p>
+
+        {/* BOTÓN VER MÁS */}
+        <button
+          type="button"
+          onClick={() => setMostrarDetalles(true)}
+          className="w-full max-w-[230px] mx-auto py-3 px-6 rounded-lg text-white text-sm sm:text-base tracking-wide shadow-md transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+          style={{
+            backgroundColor: colorBoton,
+            fontFamily: fuenteElegante,
+          }}
+        >
+          Ver más
+        </button>
       </div>
+
+      {/* MODAL DE DETALLES AL PULSAR "VER MÁS" */}
+      {mostrarDetalles && (
+        <div
+          onClick={() => setMostrarDetalles(false)}
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-3xl bg-[#f7f4eb] p-6 text-center shadow-2xl border border-[#e6dec8] space-y-4"
+          >
+            <h3
+              className="text-2xl font-normal"
+              style={{ color: colorTexto, fontFamily: fuenteElegante }}
+            >
+              Dress Code
+            </h3>
+
+            <p
+              className="text-lg font-medium tracking-wider uppercase"
+              style={{ color: colorDorado, fontFamily: fuenteElegante }}
+            >
+              {tipoVestimenta}
+            </p>
+
+            <p
+              className="text-sm leading-relaxed"
+              style={{ color: colorTexto, fontFamily: fuenteElegante }}
+            >
+              Agradecemos su presencia en esta ocasión tan especial. Les pedimos
+              cuidar los tonos de la paleta de la celebración y evitar el blanco
+              reservado para la novia.
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setMostrarDetalles(false)}
+              className="mt-2 px-6 py-2 rounded-lg text-white text-sm shadow-sm transition-opacity hover:opacity-90"
+              style={{
+                backgroundColor: colorBoton,
+                fontFamily: fuenteElegante,
+              }}
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
