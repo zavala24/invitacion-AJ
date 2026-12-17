@@ -22,6 +22,7 @@ tema: {
       iglesia: '/iconos/IglesiaIcon.png',
       anillos: '/iconos/AnillosIcon.png',
       copas: '/iconos/CopasIcon.png',
+      vestimenta: '/iconos/VestimentaInvitadosIcon.png',
     },
   },
   general: {
