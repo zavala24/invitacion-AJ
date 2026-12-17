@@ -15,6 +15,7 @@ export interface TemaConfig {
   fuenteElegante: string;
   tamanoNombre: string;
   tamanoTitulo: string;
+  iconos?: IconosConfig;
 }
 
 export interface EventoInfo {
@@ -115,4 +116,15 @@ export interface InvitacionConfig {
   padres?: PadresYPadrinosConfig;
   compartirFotos?: CompartirFotosConfig;
   contactoDesarrollador?: ContactoDesarrolladorConfig;
+
+}
+
+export interface IconosConfig {
+  iglesia?: string;
+  anillos?: string;
+  copas?: string;
+  vestimenta?: string;
+  regalos?: string;
+  fotos?: string;
+  rsvp?: string;
 }

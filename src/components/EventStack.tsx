@@ -11,79 +11,26 @@ interface EventStackProps {
   tema: InvitacionConfig['tema'];
 }
 
-const AnillosIcono = ({ idPrefix }: { idPrefix: string }) => (
-  <svg
-    viewBox="0 0 120 75"
-    className="w-20 h-14 drop-shadow-sm"
-    aria-hidden="true"
-  >
-    <defs>
-      <linearGradient id={`${idPrefix}1`} x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#f7e4b2" />
-        <stop offset="35%" stopColor="#d9a362" />
-        <stop offset="70%" stopColor="#9e6d32" />
-        <stop offset="100%" stopColor="#f3d899" />
-      </linearGradient>
-      <linearGradient id={`${idPrefix}2`} x1="100%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#fff0c4" />
-        <stop offset="40%" stopColor="#d49b54" />
-        <stop offset="75%" stopColor="#8f6028" />
-        <stop offset="100%" stopColor="#eed28e" />
-      </linearGradient>
-    </defs>
-    <ellipse
-      cx="45"
-      cy="42"
-      rx="23"
-      ry="18"
-      transform="rotate(-14 45 42)"
-      fill="none"
-      stroke={`url(#${idPrefix}1)`}
-      strokeWidth="6.5"
-    />
-    <ellipse
-      cx="75"
-      cy="35"
-      rx="24"
-      ry="19"
-      transform="rotate(16 75 35)"
-      fill="none"
-      stroke={`url(#${idPrefix}2)`}
-      strokeWidth="7"
-    />
-    <circle cx="88" cy="21" r="2.2" fill="#fffdf7" opacity="0.9" />
-  </svg>
-);
+const TAMANO_ICONO_TARJETA = 'w-32 h-20';
+const TAMANO_ICONO_IGLESIA = 'w-36 h-24';
 
-const CopasIcono = () => (
-  <svg
-    viewBox="0 0 120 75"
-    className="w-20 h-14 drop-shadow-sm"
-    aria-hidden="true"
-  >
-    <defs>
-      <linearGradient id="copaDoradaStack" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#f7e4b2" />
-        <stop offset="40%" stopColor="#d9a362" />
-        <stop offset="80%" stopColor="#9e6d32" />
-        <stop offset="100%" stopColor="#f3d899" />
-      </linearGradient>
-    </defs>
-    <path
-      d="M36 14 L52 14 L50 32 C49 38 46 41 44 42 L44 56 L51 58 L37 58 L44 56 L44 42 C42 41 39 38 38 32 Z"
-      fill="none"
-      stroke="url(#copaDoradaStack)"
-      strokeWidth="2.4"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M68 14 L84 14 L82 32 C81 38 78 41 76 42 L76 56 L83 58 L69 58 L76 56 L76 42 C74 41 71 38 70 32 Z"
-      fill="none"
-      stroke="url(#copaDoradaStack)"
-      strokeWidth="2.4"
-      strokeLinejoin="round"
-    />
-  </svg>
+interface IconoImagenProps {
+  src: string;
+  alt: string;
+  className?: string;
+}
+
+const IconoImagen = ({
+  src,
+  alt,
+  className = TAMANO_ICONO_TARJETA,
+}: IconoImagenProps) => (
+  <img
+    src={src}
+    alt={alt}
+    className={`${className} object-contain drop-shadow-sm select-none mx-auto`}
+    loading="lazy"
+  />
 );
 
 export const EventStack: React.FC<EventStackProps> = ({
@@ -93,24 +40,46 @@ export const EventStack: React.FC<EventStackProps> = ({
   recepcion,
   tema,
 }) => {
+  const rutaIglesia = tema?.iconos?.iglesia || '/iconos/IglesiaIcon.png';
+  const rutaAnillos = tema?.iconos?.anillos || '/iconos/AnillosIcon.png';
+  const rutaCopas = tema?.iconos?.copas || '/iconos/CopasIcon.png';
+
   const eventos = [
     {
       key: 'ceremonia',
       titulo: 'CEREMONIA',
       data: ceremonia,
-      icono: <AnillosIcono idPrefix="cerAnillo" />,
+      icono: (
+        <IconoImagen
+          src={rutaIglesia}
+          alt="Iglesia de la ceremonia"
+          className={TAMANO_ICONO_IGLESIA}
+        />
+      ),
     },
     {
       key: 'civil',
       titulo: 'CEREMONIA CIVIL',
       data: ceremoniaCivil,
-      icono: <AnillosIcono idPrefix="civAnillo" />,
+      icono: (
+        <IconoImagen
+          src={rutaAnillos}
+          alt="Anillos de ceremonia civil"
+          className={TAMANO_ICONO_TARJETA}
+        />
+      ),
     },
     {
       key: 'celebracion',
       titulo: 'CELEBRACIÓN',
       data: recepcion,
-      icono: <CopasIcono />,
+      icono: (
+        <IconoImagen
+          src={rutaCopas}
+          alt="Copas de celebración"
+          className={TAMANO_ICONO_TARJETA}
+        />
+      ),
     },
   ].filter((item) => Boolean(item.data?.lugar));
 

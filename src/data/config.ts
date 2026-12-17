@@ -4,7 +4,7 @@ export const clienteMock: InvitacionConfig = {
   slug: 'AJ-wedding',
   adminPassword: 'aj2027',
   paquete: 'premium',
-  tema: {
+tema: {
     bg: '#f7f4eb',
     primary: '#3b3732',
     primaryHover: '#a69374',
@@ -18,6 +18,11 @@ export const clienteMock: InvitacionConfig = {
     fuenteElegante: 'Cormorant Garamond',
     tamanoNombre: 'text-5xl',
     tamanoTitulo: 'text-2xl',
+    iconos: {
+      iglesia: '/iconos/IglesiaIcon.png',
+      anillos: '/iconos/AnillosIcon.png',
+      copas: '/iconos/CopasIcon.png',
+    },
   },
   general: {
     nombre: 'Andrea & Julio',
